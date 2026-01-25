@@ -52,7 +52,7 @@ implementation("in.org.nnm:log4j2-utils:1.0.0")
 
 ## 🛠 Usage
 
-To enable the `MessageRewritePolicy`, wrap your target appender with a `Rewrite` appender in your log4j2.xml file.
+To enable the `MessageRewritePolicy`, wrap your target appender with a `Rewrite` appender .
 
 #### Configuration example `log4j2.xml`
 
