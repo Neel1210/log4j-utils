@@ -25,5 +25,4 @@ jobs:
 
       - name: Build with Maven
         run: | 
-            mvn clean install -B \
-            -Dgpg.passphrase=${{ secrets.GPG_PASSPHRASE }}
+            mvn clean install -B -Dgpg.skip=true
