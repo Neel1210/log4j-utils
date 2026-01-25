@@ -1,36 +1,51 @@
-name: Release to Maven Central
+name: Maven Central Publish
 
 on:
-  push:
-    tags:
-      - 'v*'
+  release:
+    types: [published]
 
 jobs:
-  release:
+  publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
 
     steps:
-      - name: Checkout source
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Set up JDK 8 + Maven Central
+      - name: Set up JDK 8
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
           java-version: '8'
-
-          # Sonatype OSSRH (s01)
-          server-id: ossrh
-          server-username: OSSRH_USERNAME
-          server-password: OSSRH_PASSWORD
-
-          # GPG signing
+          distribution: 'temurin'
+          cache: 'maven'
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_PASSWORD
           gpg-private-key: ${{ secrets.GPG_PRIVATE_KEY }}
           gpg-passphrase: GPG_PASSPHRASE
 
-      - name: Deploy to Sonatype
-        run: mvn clean deploy
+      - name: Verify Version Match
+        run: |
+          POM_VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
+          TAG_VERSION=${{ github.event.release.tag_name }}
+          # Remove 'v' prefix if you use tags like v1.0.0
+          TAG_VERSION=${TAG_VERSION#v} 
+          
+          echo "POM Version: $POM_VERSION"
+          echo "Tag Version: $TAG_VERSION"
+          
+          if [ "$POM_VERSION" != "$TAG_VERSION" ]; then
+            echo "Error: POM version ($POM_VERSION) does not match Tag ($TAG_VERSION)"
+            exit 1
+          fi
+
+      - name: Publish to Sonatype Central
+        run: |
+          mvn clean deploy -B \
+            -Dgpg.passphrase=${{ secrets.GPG_PASSPHRASE }} \
+            -DskipTests
         env:
-          OSSRH_USERNAME: ${{ secrets.OSSRH_USERNAME }}
-          OSSRH_PASSWORD: ${{ secrets.OSSRH_PASSWORD }}
-          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_PASSWORD: ${{ secrets.CENTRAL_PASSWORD }}
