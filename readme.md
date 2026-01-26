@@ -1,6 +1,6 @@
 # log4j-utils 🚀
 
-[![Maven Central](https://img.shields.io/maven-central/v/in.org.nnm/log4j2-utils.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/in.org.nnm/log4j2-utils)
+[![Maven Central](https://img.shields.io/maven-central/v/in.org.nnm/log4j-utils.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/in.org.nnm/log4j-utils)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
 
 **log4j-utils** is a collection of high-performance, community-driven plugins for _Apache Log4j_. This project
