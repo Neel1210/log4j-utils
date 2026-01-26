@@ -1,4 +1,4 @@
-package in.org.nnm.log4j2.utils;
+package in.org.nnm.log4j.utils;
 
 import org.apache.logging.log4j.core.Core;
 import org.apache.logging.log4j.core.LogEvent;

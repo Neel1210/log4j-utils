@@ -5,13 +5,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>in.org.nnm</groupId>
-    <artifactId>log4j2-utils</artifactId>
+    <artifactId>log4j-utils</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
-    <name>log4j2-utils</name>
-    <description>Utility helpers and extensions for Log4j2 configuration and usage</description>
-    <url>https://github.com/Neel1210/log4j2-utils</url>
+    <name>log4j-utils</name>
+    <description>Utility helpers and extensions for Log4j configuration and usage</description>
+    <url>https://github.com/Neel1210/log4j-utils</url>
 
     <licenses>
         <license>
@@ -29,21 +29,21 @@
     </developers>
 
     <scm>
-        <connection>scm:git:https://github.com/Neel1210/log4j2-utils.git</connection>
-        <developerConnection>scm:git:ssh://github.com/Neel1210/log4j2-utils.git</developerConnection>
-        <url>https://github.com/Neel1210/log4j2-utils</url>
+        <connection>scm:git:https://github.com/Neel1210/log4j-utils.git</connection>
+        <developerConnection>scm:git:ssh://github.com/Neel1210/log4j-utils.git</developerConnection>
+        <url>https://github.com/Neel1210/log4j-utils</url>
     </scm>
 
     <ciManagement>
         <system>GitHub Actions</system>
-        <url>https://github.com/Neel1210/log4j2-utils/actions</url>
+        <url>https://github.com/Neel1210/log4j-utils/actions</url>
     </ciManagement>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
-        <log4j2.version>2.24.3</log4j2.version>
+        <log4j.version>2.24.3</log4j.version>
         <maven.test.skip>true</maven.test.skip>
     </properties>
 
@@ -51,7 +51,7 @@
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-core</artifactId>
-            <version>${log4j2.version}</version>
+            <version>${log4j.version}</version>
         </dependency>
     </dependencies>
 
@@ -66,7 +66,7 @@
                         <path>
                             <groupId>org.apache.logging.log4j</groupId>
                             <artifactId>log4j-core</artifactId>
-                            <version>${log4j2.version}</version>
+                            <version>${log4j.version}</version>
                         </path>
                     </annotationProcessorPaths>
                 </configuration>

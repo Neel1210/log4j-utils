@@ -1,9 +1,9 @@
-# log4j2-utils 🚀
+# log4j-utils 🚀
 
 [![Maven Central](https://img.shields.io/maven-central/v/in.org.nnm/log4j2-utils.svg?label=Maven%20Central)](https://central.sonatype.com/artifact/in.org.nnm/log4j2-utils)
 ![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)
 
-**log4j2-utils** is a collection of high-performance, community-driven plugins for _Apache Log4j2_. This project
+**log4j-utils** is a collection of high-performance, community-driven plugins for _Apache Log4j_. This project
 provides _"plug-and-play"_ extensions designed to solve common logging challenges—such as sensitive data masking and
 message transformation—without requiring custom Java code in every microservice.
 
@@ -11,10 +11,10 @@ message transformation—without requiring custom Java code in every microservic
 
 ## ✨ Features
 
-* **Easy Configuration**: Simplified programmatic setup for Log4j2.
+* **Easy Configuration**: Simplified programmatic setup for Log4j.
 * **Modern Java Support**: Fully compatible with Java 8 through Java 21+.
 * **Checkstyle Verified**: Follows Google Java Style for clean, maintainable code.
-* **Log4j2 Integration**: Native support for Log4j2 Core version `2.24.3`.
+* **Log4j Integration**: Native support for Log4j Core version `2.24.3`.
 
 ---
 
@@ -37,7 +37,7 @@ Add the following dependency to your `pom.xml`:
 ```xml
 <dependency>
     <groupId>in.org.nnm</groupId>
-    <artifactId>log4j2-utils</artifactId>
+    <artifactId>log4j-utils</artifactId>
     <version>1.0.0</version>
 </dependency>
 ```
@@ -45,14 +45,14 @@ Add the following dependency to your `pom.xml`:
 For `Gradle` users:
 
 ```declarative
-implementation("in.org.nnm:log4j2-utils:1.0.0")
+implementation("in.org.nnm:log4j-utils:1.0.0")
 ```
 
 ---
 
 ## 🛠 Usage
 
-To use these utilities in your project, ensure you have the necessary Log4j2 dependencies configured.
+To use these utilities in your project, ensure you have the necessary Log4j dependencies configured.
 
 #### Configuration example `log4j2.xml`
 
@@ -89,7 +89,7 @@ rewrite:
       - ref: Console
 ```
 
-#### 👉 log4j2 configuration files :  [Log4j2 Configuration Examples](https://github.com/Neel1210/logging-activity/tree/main/src/main/resources/log4j2-configurations)
+#### 👉 log4j configuration files :  [Log4j Configuration Examples](https://github.com/Neel1210/logging-activity/tree/main/src/main/resources/log4j2-configurations)
 
 ---
 
@@ -103,7 +103,7 @@ To see `log4j-utils` in action within a `Spring Boot/Java environment`, check ou
 
 ## 🤝 Contributing
 
-Contributions are welcome! If you have a Log4j2 plugin that solves a common problem, feel free to:
+Contributions are welcome! If you have a Log4j plugin that solves a common problem, feel free to:
 
 * open an issue
 * Fork the repository.
@@ -119,4 +119,4 @@ Developed by Neelesh Mehar
 - Website: nnm.org.in
 - GitHub: [@Neel1210](https://github.com/neel1210)
 
-Special thanks to the **Apache Log4j2 Maintainers** for their guidance on this project.
+Special thanks to the **Apache Log4j Maintainers** for their guidance on this project.
